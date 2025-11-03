@@ -1,0 +1,101 @@
+/*
+index.css define estilos globales y de reseteo
+Tipografía, temas generales, color base, estilos para body, h1, button, enlaces, etc.
+reset de márgenes, paddings, box-sizing, etc.
+*/
+
+:root {
+  /* Colores */
+
+  /* Paleta neutra */
+  --color-bg: #f0f0f0;
+  --color-text: #333;
+  --color-border: #555;
+  --color-panel: #fff;
+  --color-neutral: #648a5f;
+  --color-neutral-bg: #91a891;
+
+  /* Jugador X (✕) */
+  --color-x: crimson;
+  --color-x-light: rgb(255, 191, 204);
+
+  /* Jugador O (⭘) */
+  --color-o: #0d71a7;
+  --color-o-light: #bcddf7;
+
+
+  /* Animación ganadora (base para fallback) */
+  --color-winner: var(--color-x); /* se sobreescribe dinámicamente */
+  --color-winner-light: var(--color-x-light);
+
+  /* Tipografía */
+  --font-family-base: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-large: 24px;
+  --font-size-title: 3.5em;
+
+  /* Espaciado */
+  --spacing-sm: 0.6em;
+  --spacing-md: 1.2em;
+  --spacing-lg: 2rem;
+}
+
+/*
+place-items: center afecta cómo se alinean los elementos hijos dentro de sus celdas/áreas asignadas (equivale a escribir align-items: center; justify-items: center;)
+
+justify-content: center controla cómo se distribuye el espacio extra en el eje principal del contenedor flex
+*/
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  display: flex;
+  place-items: center;
+  justify-content: center;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+  font-size: var(--font-size-title);
+  line-height: 1.1;
+  text-align: center;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--color-text);
+  color: white;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  box-shadow: #ccc 0px 0px 10px;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  text-align: center;
+}

@@ -1,0 +1,236 @@
+/*
+Board.css encapsula estilos específicos del juego
+Tablero, celdas (.square), mensajes, animaciones, botón de reinicio, etc.
+*/
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  grid-template-rows: repeat(3, 80px);
+  gap: 5px;
+  margin: 0;
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid var(--color-text);
+  background-color: #fff;
+}
+
+.title {
+  font-size: var(--font-size-title);
+  margin: 0;
+}
+
+.status-message {
+  text-align: center;
+  font-size: var(--font-size-large);
+  margin-top: 3rem;
+  min-height: 40px;
+  line-height: 1.2;
+}
+
+/* Mensaje de turno */
+.turn-message {
+    line-height: 1.2;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+/* Mensaje de empate */
+.draw-message {
+    line-height: 1.2;
+  background-color: var(--color-neutral-bg);
+  color: white;
+  border: 2px solid var(--color-border);
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+/* Mensaje de ganador */
+.winner-message {
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--color-winner);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.restart-button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 20px;
+  font-size: var(--font-size-base);
+  background-color: var(--color-neutral);
+  color: white;
+  border: 2px solid var(--color-border);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  animation: fadeSlideIn 0.4s ease-out;
+}
+
+.restart-button:hover {
+  opacity: 0.9;
+}
+
+.restart-button:active {
+  background-color: var(--color-neutral-bg);
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.animate-winner {
+  animation: winnerFlash 0.6s ease-in-out;
+  animation-iteration-count: 3;
+  font-weight: bold;
+}
+
+@keyframes winnerFlash {
+  0% {
+    transform: scale(1);
+    color: var(--color-winner);
+  }
+  50% {
+    transform: scale(1.3);
+    color: var(--color-winner-light);
+  }
+  100% {
+    transform: scale(1);
+    color: var(--color-winner);
+  }
+}
+
+.winner-cell {
+  background-color: var(--color-winner-light);
+  border-color: var(--color-winner);
+  animation: pulse 0.6s ease-in-out;
+  animation-iteration-count: 3;
+}
+
+/*
+winnerFlash: anima el mensaje de ganador con un efecto de pulso y cambio de color.
+pulse: resalta las celdas ganadoras con un efecto de pulso en el fondo y borde. 
+
+winner-cell se aplica a las celdas que forman la línea ganadora.
+*/
+
+.winner-x {
+  background-color: var(--color-x-light);
+  border-color: var(--color-x);
+}
+
+.winner-o {
+  background-color: var(--color-o-light);
+  border-color: var(--color-o);
+}
+
+.symbol-winner {
+  animation: bounceWinnerSymbol 0.6s ease-in-out;
+  animation-iteration-count: 2;
+  font-weight: bold;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding-top: 40px;
+  gap: 20px;
+}
+
+.top-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Animación para el mensaje */
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación para transición al marcar celda */
+
+@keyframes markSymbol {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Símbolo con color y animación */
+.symbol {
+  display: inline-flex;
+  align-items: center;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.symbol-x {
+  color: var(--color-x);
+}
+
+.symbol-o {
+  color: var(--color-o);
+}
+
+/*
+Cada vez que se marca una celda, el símbolo ✕ o ⭘ aparece con una transición suave.
+Mejora la experiencia visual sin alterar la lógica del juego.
+Se puede ajustar la duración (0.3s) o el efecto (scale, opacity).
+
+Mediante las clases symbol-x y symbol-o, aplicadas dinámicamente, se puede personalizar la animación para cada símbolo.
+*/
+
+/* Animación para el símbolo del ganador */
+
+@keyframes bounceWinnerSymbol {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.4);
+  }
+  60% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
