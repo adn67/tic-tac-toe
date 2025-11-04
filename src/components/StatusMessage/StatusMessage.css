@@ -1,0 +1,44 @@
+/*
+En este archivo están las clases que afectan al mensaje de estado
+*/
+
+.status-message {
+  min-height: 80px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+}
+
+/* Mensaje de turno */
+.turn-message {
+  line-height: 1.2;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+/* Mensaje de ganador [texto "Ganador: " + símbolo correspondiente */
+.winner-message {
+  font-weight: bold;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--color-winner);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+/* Mensaje de empate */
+.draw-message {
+  line-height: 1.2;
+  background-color: var(--color-neutral-bg);
+  color: white;
+  /* color: var(--color-draw); */
+  border: 2px solid var(--color-border);
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  display: inline-block;
+}

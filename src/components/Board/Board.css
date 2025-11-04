@@ -1,0 +1,18 @@
+/*
+En este archivo van las reglas de estilo que que afectan al tablero como estructura.
+*/
+
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+
+
+/*
+  justify-content: center → centra el tablero horizontalmente dentro de su contenedor padre.
+*/

@@ -1,0 +1,21 @@
+.restart-button {
+  margin-top: 2rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  /* background-color: var(--color-button);  */
+  background-color: var(--color-neutral);
+  color: white;
+  /* border: none; */
+  border: 2px solid var(--color-border);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.restart-button:hover {
+  background-color: var(--color-neutral-bg);
+}
+
+.restart-button:active {
+  transform: scale(0.95);
+}

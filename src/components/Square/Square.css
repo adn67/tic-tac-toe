@@ -1,0 +1,78 @@
+/*
+En este archivo están las clases que afectan directamente a las celdas del tablero
+*/
+
+/* .square {
+  font-size: 32px;
+  border: 2px solid var(--color-text);
+  background-color: #fff;
+  background-color: var(--color-panel);
+} */
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  font-size: 2rem;
+  font-weight: bold;
+  border: 2px solid var(--color-border);
+  background-color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.square:hover {
+  background-color: var(--color-bg);
+}
+
+/* Símbolo con color y animación */
+.symbol {
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+  /* display: inline-flex;
+  align-items: center;
+  line-height: inherit; */
+}
+
+.symbol-x {
+  color: var(--color-x);
+}
+
+.symbol-o {
+  color: var(--color-o);
+}
+
+/*
+Cada vez que se marca una celda, el símbolo ✕ o ⭘ aparece con una transición suave.
+Mejora la experiencia visual sin alterar la lógica del juego.
+Se puede ajustar la duración (0.3s) o el efecto (scale, opacity).
+
+Mediante las clases symbol-x y symbol-o, aplicadas dinámicamente, se puede personalizar la animación para cada símbolo.
+*/
+
+.symbol-winner {
+  animation: bounceWinnerSymbol 0.6s ease-in-out;
+  animation-iteration-count: 2;
+  font-weight: bold;
+}
+
+/* Colores para celdas ganadoras */
+.winner-✕ {
+  background-color: var(--color-x-light);
+  border-color: var(--color-x);
+}
+
+.winner-◯ {
+  background-color: var(--color-o-light);
+  border-color: var(--color-o);
+}
+
+/* Animación */
+@keyframes bounceWinnerSymbol {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.4); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}

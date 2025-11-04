@@ -1,0 +1,27 @@
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+   --color-winner: var(--color-x); /* valor por defecto */
+}
+
+.game-container.winner-x {
+  --color-winner: var(--color-x);
+}
+
+.game-container.winner-o {
+  --color-winner: var(--color-o);
+}
+
+.top-section {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.title {
+  font-size: 3rem;
+  color: var(--color-title);
+  margin-bottom: 1.5rem;
+}
+

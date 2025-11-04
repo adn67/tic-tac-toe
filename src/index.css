@@ -15,11 +15,11 @@ reset de márgenes, paddings, box-sizing, etc.
   --color-neutral: #648a5f;
   --color-neutral-bg: #91a891;
 
-  /* Jugador X (✕) */
+  /* Jugador ✕ */
   --color-x: crimson;
   --color-x-light: rgb(255, 191, 204);
 
-  /* Jugador O (⭘) */
+  /* Jugador ⭘ */
   --color-o: #0d71a7;
   --color-o-light: #bcddf7;
 
